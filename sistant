@@ -1,0 +1,30 @@
+ .dockerignore                         |    18 [32m+[m
+ .env.example                          |     4 [32m+[m
+ .gitignore                            |    16 [32m+[m
+ Dockerfile                            |    16 [32m+[m
+ README.md                             |     0
+ app.py                                |   630 [32m+[m
+ backend/database.py                   |    34 [32m+[m
+ backend/main.py                       |   581 [32m+[m
+ backend/models.py                     |   127 [32m+[m
+ backend/seed.py                       |    51 [32m+[m
+ data/twiggy_genie_v1/README.md        |    19 [32m+[m
+ data/twiggy_genie_v1/dishes.csv       |  3001 [32m+++[m
+ data/twiggy_genie_v1/dishes.json      | 41260 [32m++++++++++++++++++++++++++++++++[m
+ data/twiggy_genie_v1/intents.json     |   572 [32m+[m
+ data/twiggy_genie_v1/restaurants.csv  |   121 [32m+[m
+ data/twiggy_genie_v1/restaurants.json |  1562 [32m++[m
+ evaluation/__init__.py                |     0
+ evaluation/baseline_results.json      |  1398 [32m++[m
+ evaluation/pilot_results.json         |   121 [32m+[m
+ evaluation/results.csv                |   345 [32m+[m
+ evaluation/results.json               |  1398 [32m++[m
+ evaluation/run_eval.py                |   507 [32m+[m
+ evaluation/summary.md                 |    30 [32m+[m
+ genie/agent.py                        |   462 [32m+[m
+ genie/mcp_client.py                   |   102 [32m+[m
+ genie/test_agent.py                   |    58 [32m+[m
+ genie/test_gemini.py                  |    27 [32m+[m
+ mcp_server/server.py                  |  1067 [32m+[m
+ requirements.txt                      |    12 [32m+[m
+ 29 files changed, 53539 insertions(+)

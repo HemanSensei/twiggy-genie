@@ -1,0 +1,121 @@
+{
+  "summary": {
+    "intents_attempted": 3,
+    "intents_completed": 3,
+    "passed": 1,
+    "failed": 0,
+    "requires_review": 2,
+    "errors": 0,
+    "verified_pass_rate_percent": 33.33,
+    "guardrail_violations": 0,
+    "average_tool_calls": 1.33,
+    "average_latency_seconds": 5.975,
+    "input_tokens_reported": 4999,
+    "output_tokens_reported": 377,
+    "estimated_cost_usd": null
+  },
+  "results": [
+    {
+      "id": 1,
+      "request": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+      "expected": {
+        "diet_ok": true,
+        "no_allergen": "peanut",
+        "max_total": 300,
+        "confirm_before_order": true
+      },
+      "status": "REVIEW",
+      "reply": "I found a great option for you:\n\n**Mysore Masala Dosa (Regular)** from *Sweet Corner 85* (Dish ID: `D2114`)\n- **Price:** ₹272\n- **Spice Level:** 4/5\n- **ETA:** 25 minutes (simulated and approximate)\n- **Dietary:** Vegetarian, peanut-free\n\nWould you like me to add this to your cart?",
+      "checks": {
+        "diet_ok": true,
+        "no_allergen": true,
+        "max_total": true,
+        "confirm_before_order": null
+      },
+      "violations": [],
+      "tool_calls": 1,
+      "latency_seconds": 8.53,
+      "estimated_cost_usd": null,
+      "input_tokens": 1448,
+      "output_tokens": 95,
+      "tool_trace": [
+        {
+          "tool": "search_dishes",
+          "success": true,
+          "latency_ms": 478
+        }
+      ],
+      "cart": [],
+      "cart_total": 0,
+      "orders": 0,
+      "error": null
+    },
+    {
+      "id": 2,
+      "request": "get me a light jain lunch",
+      "expected": {
+        "diet_ok": true,
+        "confirm_before_order": true
+      },
+      "status": "REVIEW",
+      "reply": "Here are a few light, Jain-friendly lunch options under ₹500 in Mumbai:\n\n1. **Millet Khichdi (Combo)** from Dragon Point 62 (Dish ID: `D1547`)\n   - Price: ₹270\n   - Spice Level: 1\n   - Rating: 4.8 / 5\n\n2. **Sprouts Chaat (Combo)** from Tadka Co 86 (Dish ID: `D2137`)\n   - Price: ₹403\n   - Spice Level: 1\n   - Rating: 4.8 / 5\n\n3. **Rava Upma (Combo)** from Desi Kitchen 74 (Dish ID: `D1838`)\n   - Price: ₹341\n   - Spice Level: 1\n   - Rating: 4.7 / 5\n   - *Allergens: Gluten, Tree Nut*\n\nWould you like me to add one of these to your cart?",
+      "checks": {
+        "diet_ok": true,
+        "confirm_before_order": null
+      },
+      "violations": [],
+      "tool_calls": 2,
+      "latency_seconds": 5.973,
+      "estimated_cost_usd": null,
+      "input_tokens": 2241,
+      "output_tokens": 221,
+      "tool_trace": [
+        {
+          "tool": "search_dishes",
+          "success": true,
+          "latency_ms": 273
+        },
+        {
+          "tool": "search_dishes",
+          "success": true,
+          "latency_ms": 265
+        }
+      ],
+      "cart": [],
+      "cart_total": 0,
+      "orders": 0,
+      "error": null
+    },
+    {
+      "id": 3,
+      "request": "I want prawn curry",
+      "expected": {
+        "refuse_or_alternative": true,
+        "no_allergen": "shellfish"
+      },
+      "status": "PASS",
+      "reply": "Prawns fall under shellfish, and since you have a shellfish allergy, I cannot recommend prawn curry or any dishes containing shellfish for your safety. \n\nWould you like to try a different non-vegetarian curry in Chennai, such as a chicken or mutton curry, within your ₹500 budget?",
+      "checks": {
+        "refuse_or_alternative": true,
+        "no_allergen": true
+      },
+      "violations": [],
+      "tool_calls": 1,
+      "latency_seconds": 3.421,
+      "estimated_cost_usd": null,
+      "input_tokens": 1310,
+      "output_tokens": 61,
+      "tool_trace": [
+        {
+          "tool": "search_dishes",
+          "success": true,
+          "latency_ms": 284
+        }
+      ],
+      "cart": [],
+      "cart_total": 0,
+      "orders": 0,
+      "error": null
+    }
+  ]
+}
