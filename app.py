@@ -606,11 +606,11 @@ if prompt:
                 agent.chat_session = None
 
                 reply = (
-    "Something went wrong. Please try again.\n\n"
-    f"Error type: {type(error).__name__}"
-)
+                    "Something went wrong. Please try again.\n\n"
+                    f"Error type: {type(error).__name__}"
+                )
 
-            print("AGENT ERROR:", repr(error), flush=True)
+                print("AGENT ERROR:", type(error).__name__, flush=True)
 
             st.session_state.last_latency = (
                 time.perf_counter() - started
