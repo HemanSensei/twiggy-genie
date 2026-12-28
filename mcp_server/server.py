@@ -1,4 +1,7 @@
 
+from urllib.parse import urlparse
+from mcp.server.transport_security import TransportSecuritySettings
+
 import os
 from dotenv import load_dotenv
 
@@ -1064,4 +1067,21 @@ mcp_http_app = mcp.streamable_http_app(
     streamable_http_path="/",
     stateless_http=True,
     json_response=True,
+    transport_security=TransportSecuritySettings(
+        enable_dns_rebinding_protection=True,
+        allowed_hosts=[
+            "localhost",
+            "localhost:*",
+            "127.0.0.1",
+            "127.0.0.1:*",
+            urlparse(PUBLIC_URL).netloc,
+        ],
+        allowed_origins=[
+            "http://localhost:*",
+            "http://127.0.0.1:*",
+            PUBLIC_URL,
+        ],
+        validate_host=True,
+        validate_origin=True,
+    ),
 )
